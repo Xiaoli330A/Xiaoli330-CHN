@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的世界建筑图集登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 0;
+            background: linear-gradient(135deg, rgba(126,225,226,0.7) 0%, rgba(42,149,211,0.7) 100%);
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 100vh;
+            background-image: url("https://img-baofun.zhhainiao.com/fs/384bd93a663514b0fb10d6d8a05f077e.jpg");
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: cover;
+            opacity: 1;
+            z-index: -1; 
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+            z-index: 1;
+            justify-content: center; 
+            min-height: calc(100vh - 40px); 
+        }
+        
+        #checkin {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #checkin:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        h1 {
+            text-align: center;
+            color: rgb(255, 255, 255);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            text-align: center;
+            color: #1687c9;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        
+        .form-item {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            border-color: #03bae3;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(3, 186, 227, 0.2);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background-color: #03bae3;
+            color: white;
+        }
+        
+        .login-btn:hover {
+            background-color: #0299c0;
+            transform: translateY(-2px);
+        }
+        
+        .register-btn {
+            background-color: transparent;
+            color: #03bae3;
+            border: 1px solid #03bae3;
+        }
+        
+        .register-btn:hover {
+            background-color: rgba(3, 186, 227, 0.1);
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .forgot-password a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .forgot-password a:hover {
+            color: #03bae3;
+            text-decoration: underline;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        #registerOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 9998;
+        }
+
+        #registerPanel {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            display: none;
+            z-index: 9999;
+        }
+
+        #registerPanel h2 { 
+            color: #1687c9; 
+            text-align: center; 
+            margin-bottom: 16px; 
+        }
+
+        .register-submit {
+            background-color: #0299c0;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 14px;
+            width: 100%;
+        }
+        
+        .register-submit:hover {
+            background-color: #0280a5;
+        }
+
+        .close-register {
+            background: transparent;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            float: right;
+            font-size: 14px;
+        }
+        
+        .close-register:hover {
+            color: #333;
+        }
+
+        .note { 
+            font-size: 13px; 
+            color: #666; 
+            margin-top: 6px; 
+        }
+        
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>【Jinchuan】MC我的世界建筑图集</h1>
+        <div id="checkin">
+            <h2>用户登录</h2>
+            <form id="loginForm">
+                <div class="form-item">
+                    <label for="username">用户名称</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名">
+                </div>
+                <div class="form-item">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码">
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="login-btn">登录</button>
+                    <button type="button" class="register-btn" id="registerBtn">注册账号</button>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">忘记密码？</a>
+                </div>
+            </form>
+            
+            <div id="loginMessage" class="message"></div>
+        </div>
+        
+        <div class="footer">
+            <p>MC我的世界建筑图集 © 2023</p>
+        </div>
+    </div>
+
+    <!-- 注册面板 -->
+    <div id="registerOverlay"></div>
+    <div id="registerPanel">
+        <button class="close-register" id="closeRegister">关闭 ✕</button>
+        <h2>注册新用户</h2>
+        <form id="registerForm">
+            <div class="form-item">
+                <label for="regName">用户姓名</label>
+                <input type="text" id="regName" name="regName" placeholder="请输入姓名" required>
+            </div>
+            <div class="form-item">
+                <label for="regPassword">密码（不少于8位）</label>
+                <input type="password" id="regPassword" name="regPassword" placeholder="请输入密码" required>
+                <p class="note">密码长度至少为8个字符</p>
+            </div>
+            <button type="submit" class="register-submit">注册账号</button>
+        </form>
+        
+        <div id="registerMessage" class="message"></div>
+    </div>
+
+    <script>
+        // 存储用户信息的对象
+        const userDatabase = {
+            'Xiaoli330': {
+                password: '12345678'
+            }
+        };
+
+        // 注册面板元素
+        const registerOverlay = document.getElementById('registerOverlay');
+        const registerPanel = document.getElementById('registerPanel');
+        const registerForm = document.getElementById('registerForm');
+        const closeRegister = document.getElementById('closeRegister');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginForm = document.getElementById('loginForm');
+        const loginMessage = document.getElementById('loginMessage');
+        const registerMessage = document.getElementById('registerMessage');
+
+        // 显示消息
+        function showMessage(element, message, isError = false) {
+            element.textContent = message;
+            element.className = 'message ' + (isError ? 'error' : 'success');
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+
+        // 显示注册面板
+        registerBtn.addEventListener('click', function() {
+            registerPanel.style.display = 'block';
+            registerOverlay.style.display = 'block';
+        });
+
+        // 关闭注册面板
+        closeRegister.addEventListener('click', function() {
+            registerPanel.style.display = 'none';
+            registerOverlay.style.display = 'none';
+            registerForm.reset();
+            registerMessage.style.display = 'none';
+        });
+
+        // 点击遮罩层关闭注册面板
+        registerOverlay.addEventListener('click', function() {
+            registerPanel.style.display = 'none';
+            registerOverlay.style.display = 'none';
+            registerForm.reset();
+            registerMessage.style.display = 'none';
+        });
+
+        // 注册表单提交
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value.trim();
+            const password = document.getElementById('regPassword').value;
+            
+            // 验证输入
+            if (!name) {
+                showMessage(registerMessage, '请输入用户名', true);
+                return;
+            }
+            
+            if (password.length < 8) {
+                showMessage(registerMessage, '密码长度不能少于8位', true);
+                return;
+            }
+            
+            // 检查用户名是否已存在
+            if (userDatabase[name]) {
+                showMessage(registerMessage, '此用户名已被注册，请换一个用户名', true);
+                return;
+            }
+            
+            // 注册新用户
+            userDatabase[name] = { password };
+            showMessage(registerMessage, '注册成功！现在可以使用用户名和密码登录。', false);
+            
+            // 3秒后关闭注册面板
+            setTimeout(() => {
+                registerPanel.style.display = 'none';
+                registerOverlay.style.display = 'none';
+                registerForm.reset();
+                registerMessage.style.display = 'none';
+                
+                // 自动填充登录表单
+                document.getElementById('username').value = name;
+                document.getElementById('password').focus();
+            }, 2000);
+            
+            console.log('当前用户数据库:', userDatabase);
+        });
+
+        // 登录表单提交
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showMessage(loginMessage, '用户名和密码不能为空', true);
+                return;
+            }
+            if (!userDatabase[username]) {
+                showMessage(loginMessage, '用户名不存在，请先注册', true);
+                return;
+            }
+            if (userDatabase[username].password !== password) {
+                showMessage(loginMessage, '密码错误，请重试', true);
+                return;
+            }
+            showMessage(loginMessage, '登录成功！即将跳转到主页...', false);
+            setTimeout(() => {
+                // window.location.href = 'dashboard.html';
+                alert('登录成功！即将跳转到主页...');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
